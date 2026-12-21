@@ -58,10 +58,10 @@
   },
   "dependencies": {
     "@google/genai": "2.32.0",
-    "@modelcontextprotocol/server": "2.5.0",
+    "@modelcontextprotocol/server": "2.6.0",
     "zod": "4.6.7"
   },
   "devDependencies": {
-    "@modelcontextprotocol/client": "2.5.0"
+    "@modelcontextprotocol/client": "2.6.0"
   }
 }
