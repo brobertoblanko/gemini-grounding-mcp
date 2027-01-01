@@ -44,6 +44,14 @@ function silentFetch() {
   return { calls, called };
 }
 
+test("search uses v1beta for the gemini-flash-latest alias", async () => {
+  const calls = mockFetch(okResponse);
+  await runSearch({ ...SEARCH, model: "gemini-flash-latest" });
+
+  assert.equal(calls.length, 1);
+  assert.equal(new URL(calls[0].url).pathname, "/v1beta/models/gemini-flash-latest:generateContent");
+});
+
 test("retries a 503 and returns the second attempt's response", async () => {
   // The only case that covers the wiring: without httpOptions.retryOptions on
   // the client the SDK repeats NOTHING - apiCall() starts with

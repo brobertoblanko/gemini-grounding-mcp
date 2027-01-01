@@ -859,6 +859,14 @@ Der MCP-Server bietet zwei zusätzliche Tools, mit denen sich Standardmodell und
 Standard-Thinking-Level dauerhaft festlegen lassen, ohne den Code selbst
 bearbeiten zu müssen.
 
+### Gemini-API-Version
+
+Der Server und `scripts/probe-models.js` wählen ausdrücklich `v1beta`, damit die Modellprüfung dieselben Modellnamen verwendet wie der Server.
+Die Voreinstellung von `@google/genai` wechselte von `v1beta` in 2.32.0 auf `v1` in 3.6.1.
+Beim [Vergleich am 24. November 2026](https://github.com/brobertoblanko/gemini-grounding-mcp/issues/51) lieferte derselbe Schlüssel auf `v1` 28 Modelle und auf `v1beta` 65.
+Auf `v1` fehlten die `-latest`-Aliase und die Gemini-Preview-Modelle, und eine Anfrage für `gemini-flash-latest` ergab HTTP 404.
+Ein Wechsel auf `v1` würde erfordern, die Aliase durch feste Modell-IDs zu ersetzen und diese bei Modellwechseln von Hand zu aktualisieren.
+
 ### gemini-list-models
 
 Ruft über den offiziellen `models.list`-Endpunkt die für den aktuellen

@@ -709,6 +709,14 @@ This is a genuine gap, not a solved problem, and it is recorded here rather than
 
 The MCP server offers two additional tools for setting the default model, thinking level, backup model and deadline persistently, without having to edit the code.
 
+### Gemini API version
+
+Both the server and `scripts/probe-models.js` explicitly select `v1beta` so that the probe tests the same model names the server uses.
+The default in `@google/genai` changed from `v1beta` in 2.32.0 to `v1` in 3.6.1.
+In the [comparison on November 24, 2026](https://github.com/brobertoblanko/gemini-grounding-mcp/issues/51), the same key listed 28 models on `v1` and 65 on `v1beta`.
+The `v1` list omitted the `-latest` aliases and Gemini preview models, and a request for `gemini-flash-latest` returned HTTP 404.
+Switching to `v1` would require replacing those aliases with fixed model IDs and updating them manually as models change.
+
 ### gemini-list-models
 
 Fetches the models available to the current API key, including token limits, via the official `models.list` endpoint ([API reference: Models](https://ai.google.dev/api/models)).

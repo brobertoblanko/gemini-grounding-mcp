@@ -111,6 +111,8 @@ export function getClient({ deadlineSeconds = false } = {}) {
   }
   return new GoogleGenAI({
     apiKey,
+    // v1 omits the -latest aliases and preview models (docs/specs.md, "Gemini API version").
+    apiVersion: "v1beta",
     httpOptions: {
       retryOptions: RETRY_OPTIONS,
       headers: deadlineSeconds === false ? {} : { "X-Server-Timeout": String(deadlineSeconds) },

@@ -298,6 +298,7 @@ async function main() {
   const pauseMs = pause * 1000;
   const ai = new GoogleGenAI({
     apiKey,
+    apiVersion: "v1beta",
     httpOptions: {
       retryOptions: RETRY_OPTIONS,
       // Shorter than DEFAULT_DEADLINE_SECONDS in config.js: this query needs
